@@ -1,0 +1,2 @@
+interpolation,src_width,src_height,dst_width,dst_height,serial_total_ms,pipeline_total_ms,serial_fps,pipeline_fps,throughput_gain
+nearest,3840,1920,960,480,2.065836,2.078445,484.065508,481.128931,0.993934

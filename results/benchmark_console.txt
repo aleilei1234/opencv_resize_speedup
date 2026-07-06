@@ -1,0 +1,77 @@
+﻿Build features: OpenCV=1 OpenCV_CUDA=1 OpenMP=1 Custom_CUDA=1 NPP=1
+CUDA device: NVIDIA GeForce RTX 4060 Laptop GPU sm_89 global_mem=8187 MiB runtime=12060 driver=12070
+Input: 3840x1920 RGB, frames=1000, warmup=100
+
+Scenario: linear 1920x960
+opencv_cpu_1thread                 linear   1920x960  avg=  1.649 fps=   606.4 speedup=  1.00 err(max/mean)=0.000/0.000
+opencv_cpu_default                 linear   1920x960  avg=  0.278 fps= 3,591.9 speedup=  5.92 err(max/mean)=0.000/0.000
+openmp_cpu_custom                  linear   1920x960  avg= 14.413 fps=    69.4 speedup=  0.11 err(max/mean)=0.000/0.000
+cuda_custom_total                  linear   1920x960  avg=  2.524 fps=   396.2 speedup=  0.65 err(max/mean)=0.000/0.000
+cuda_custom_kernel_only            linear   1920x960  avg=  0.162 fps= 6,190.5 speedup= 10.21 err(max/mean)=0.000/0.000
+cuda_custom_pipeline_total         linear   1920x960  avg=  2.523 fps=   396.3 speedup=  0.65 err(max/mean)=0.000/0.000
+npp_cuda_total                     linear   1920x960  avg=  2.501 fps=   399.8 speedup=  0.66 err(max/mean)=0.000/0.000
+npp_cuda_kernel_only               linear   1920x960  avg=  0.202 fps= 4,950.2 speedup=  8.16 err(max/mean)=0.000/0.000
+opencv_cuda_total                  linear   1920x960  avg=  3.770 fps=   265.3 speedup=  0.44 err(max/mean)=1.000/0.367
+opencv_cuda_kernel_only            linear   1920x960  avg=  0.213 fps= 4,699.5 speedup=  7.75 err(max/mean)=1.000/0.367
+
+Scenario: nearest 1920x960
+opencv_cpu_1thread                 nearest  1920x960  avg=  1.371 fps=   729.2 speedup=  1.00 err(max/mean)=0.000/0.000
+opencv_cpu_default                 nearest  1920x960  avg=  0.213 fps= 4,685.0 speedup=  6.42 err(max/mean)=0.000/0.000
+openmp_cpu_custom                  nearest  1920x960  avg=  0.973 fps= 1,027.9 speedup=  1.41 err(max/mean)=0.000/0.000
+cuda_custom_total                  nearest  1920x960  avg=  2.428 fps=   411.8 speedup=  0.56 err(max/mean)=0.000/0.000
+cuda_custom_kernel_only            nearest  1920x960  avg=  0.114 fps= 8,758.6 speedup= 12.01 err(max/mean)=0.000/0.000
+cuda_custom_pipeline_total         nearest  1920x960  avg=  2.444 fps=   409.2 speedup=  0.56 err(max/mean)=0.000/0.000
+npp_cuda_total                     nearest  1920x960  avg=  2.482 fps=   402.9 speedup=  0.55 err(max/mean)=0.000/0.000
+npp_cuda_kernel_only               nearest  1920x960  avg=  0.143 fps= 6,994.6 speedup=  9.59 err(max/mean)=0.000/0.000
+opencv_cuda_total                  nearest  1920x960  avg=  3.411 fps=   293.1 speedup=  0.40 err(max/mean)=0.000/0.000
+opencv_cuda_kernel_only            nearest  1920x960  avg=  0.069 fps=14,561.9 speedup= 19.97 err(max/mean)=0.000/0.000
+
+Scenario: linear 1280x640
+opencv_cpu_1thread                 linear   1280x640  avg=  1.717 fps=   582.3 speedup=  1.00 err(max/mean)=0.000/0.000
+opencv_cpu_default                 linear   1280x640  avg=  0.452 fps= 2,212.7 speedup=  3.80 err(max/mean)=0.000/0.000
+openmp_cpu_custom                  linear   1280x640  avg=  6.682 fps=   149.6 speedup=  0.26 err(max/mean)=0.000/0.000
+cuda_custom_total                  linear   1280x640  avg=  2.170 fps=   460.7 speedup=  0.79 err(max/mean)=0.000/0.000
+cuda_custom_kernel_only            linear   1280x640  avg=  0.087 fps=11,430.8 speedup= 19.63 err(max/mean)=0.000/0.000
+cuda_custom_pipeline_total         linear   1280x640  avg=  2.209 fps=   452.8 speedup=  0.78 err(max/mean)=0.000/0.000
+npp_cuda_total                     linear   1280x640  avg=  2.225 fps=   449.3 speedup=  0.77 err(max/mean)=0.000/0.000
+npp_cuda_kernel_only               linear   1280x640  avg=  0.137 fps= 7,325.6 speedup= 12.58 err(max/mean)=0.000/0.000
+opencv_cuda_total                  linear   1280x640  avg=  3.108 fps=   321.7 speedup=  0.55 err(max/mean)=0.000/0.000
+opencv_cuda_kernel_only            linear   1280x640  avg=  0.080 fps=12,530.1 speedup= 21.52 err(max/mean)=0.000/0.000
+
+Scenario: nearest 1280x640
+opencv_cpu_1thread                 nearest  1280x640  avg=  0.636 fps= 1,572.7 speedup=  1.00 err(max/mean)=0.000/0.000
+opencv_cpu_default                 nearest  1280x640  avg=  0.120 fps= 8,349.9 speedup=  5.31 err(max/mean)=0.000/0.000
+openmp_cpu_custom                  nearest  1280x640  avg=  0.444 fps= 2,250.1 speedup=  1.43 err(max/mean)=0.000/0.000
+cuda_custom_total                  nearest  1280x640  avg=  2.176 fps=   459.6 speedup=  0.29 err(max/mean)=0.000/0.000
+cuda_custom_kernel_only            nearest  1280x640  avg=  0.089 fps=11,251.9 speedup=  7.15 err(max/mean)=0.000/0.000
+cuda_custom_pipeline_total         nearest  1280x640  avg=  2.172 fps=   460.4 speedup=  0.29 err(max/mean)=0.000/0.000
+npp_cuda_total                     nearest  1280x640  avg=  2.222 fps=   450.1 speedup=  0.29 err(max/mean)=0.000/0.000
+npp_cuda_kernel_only               nearest  1280x640  avg=  0.105 fps= 9,490.2 speedup=  6.03 err(max/mean)=0.000/0.000
+opencv_cuda_total                  nearest  1280x640  avg=  3.103 fps=   322.2 speedup=  0.20 err(max/mean)=0.000/0.000
+opencv_cuda_kernel_only            nearest  1280x640  avg=  0.039 fps=25,555.4 speedup= 16.25 err(max/mean)=0.000/0.000
+
+Scenario: linear 960x480
+opencv_cpu_1thread                 linear    960x480  avg=  0.968 fps= 1,033.4 speedup=  1.00 err(max/mean)=0.000/0.000
+opencv_cpu_default                 linear    960x480  avg=  0.311 fps= 3,216.3 speedup=  3.11 err(max/mean)=0.000/0.000
+openmp_cpu_custom                  linear    960x480  avg=  4.310 fps=   232.0 speedup=  0.22 err(max/mean)=0.000/0.000
+cuda_custom_total                  linear    960x480  avg=  2.098 fps=   476.6 speedup=  0.46 err(max/mean)=0.000/0.000
+cuda_custom_kernel_only            linear    960x480  avg=  0.092 fps=10,907.2 speedup= 10.55 err(max/mean)=0.000/0.000
+cuda_custom_pipeline_total         linear    960x480  avg=  2.083 fps=   480.0 speedup=  0.46 err(max/mean)=0.000/0.000
+npp_cuda_total                     linear    960x480  avg=  2.134 fps=   468.6 speedup=  0.45 err(max/mean)=0.000/0.000
+npp_cuda_kernel_only               linear    960x480  avg=  0.121 fps= 8,254.2 speedup=  7.99 err(max/mean)=0.000/0.000
+opencv_cuda_total                  linear    960x480  avg=  2.892 fps=   345.8 speedup=  0.33 err(max/mean)=1.000/0.033
+opencv_cuda_kernel_only            linear    960x480  avg=  0.048 fps=20,817.2 speedup= 20.14 err(max/mean)=1.000/0.033
+
+Scenario: nearest 960x480
+opencv_cpu_1thread                 nearest   960x480  avg=  0.320 fps= 3,127.0 speedup=  1.00 err(max/mean)=0.000/0.000
+opencv_cpu_default                 nearest   960x480  avg=  0.100 fps=10,019.3 speedup=  3.20 err(max/mean)=0.000/0.000
+openmp_cpu_custom                  nearest   960x480  avg=  0.279 fps= 3,588.2 speedup=  1.15 err(max/mean)=0.000/0.000
+cuda_custom_total                  nearest   960x480  avg=  2.066 fps=   484.1 speedup=  0.15 err(max/mean)=0.000/0.000
+cuda_custom_kernel_only            nearest   960x480  avg=  0.082 fps=12,182.6 speedup=  3.90 err(max/mean)=0.000/0.000
+cuda_custom_pipeline_total         nearest   960x480  avg=  2.078 fps=   481.1 speedup=  0.15 err(max/mean)=0.000/0.000
+npp_cuda_total                     nearest   960x480  avg=  2.082 fps=   480.4 speedup=  0.15 err(max/mean)=0.000/0.000
+npp_cuda_kernel_only               nearest   960x480  avg=  0.088 fps=11,409.1 speedup=  3.65 err(max/mean)=0.000/0.000
+opencv_cuda_total                  nearest   960x480  avg=  3.151 fps=   317.3 speedup=  0.10 err(max/mean)=0.000/0.000
+opencv_cuda_kernel_only            nearest   960x480  avg=  0.029 fps=34,559.1 speedup= 11.05 err(max/mean)=0.000/0.000
+
+Wrote CSV: results\benchmark.csv

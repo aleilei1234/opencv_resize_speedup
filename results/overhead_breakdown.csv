@@ -1,0 +1,2 @@
+interpolation,src_width,src_height,dst_width,dst_height,h2d_ms,kernel_ms,d2h_ms,sync_ms,total_ms,transfer_sync_pct,kernel_pct
+nearest,3840,1920,960,480,1.830325,0.082084,0.141212,0.012215,2.065836,96.026584,3.973416

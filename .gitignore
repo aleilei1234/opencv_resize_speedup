@@ -1,0 +1,39 @@
+# Build outputs
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.dll
+*.exe
+
+# Local dependencies and source archives
+third_party/
+opencv-*/
+opencv_contrib-*/
+
+# Generated reports and large media
+reports/
+*.docx
+*.pdf
+*.avi
+*.mp4
+
+# IDE and OS files
+.vs/
+*.user
+*.suo
+*.sdf
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*trial*
+*parts*
+*formal_backup*
+stability_test.csv
+diagnose_*
+peer_report_text_tmp.txt

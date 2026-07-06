@@ -1,0 +1,10 @@
+﻿OpenCV_CUDA environment: enabled and validated
+OpenCV source: ../opencv-4.10.0/opencv-4.10.0
+OpenCV contrib source: ../opencv_contrib-4.10.0
+OpenCV CUDA install: ../third_party/opencv_cuda/install
+OpenCVConfig: ../third_party/opencv_cuda/install/x64/vc16/lib/OpenCVConfig.cmake
+cudawarping lib: ../third_party/opencv_cuda/install/x64/vc16/lib/opencv_cudawarping4100.lib
+cudawarping dll: ../third_party/opencv_cuda/install/x64/vc16/bin/opencv_cudawarping4100.dll
+Formal benchmark status: OpenCV_CUDA=1
+Correctness fix: linear uses cv::cuda::remap with half-pixel coordinate maps; nearest uses cv::cuda::resize.
+Validation: all formal opencv_cuda_* rows satisfy max_abs_error <= 1.
