@@ -21,25 +21,25 @@ prebuilt binary.
 
 ```text
 .
-├─ CMakeLists.txt
-├─ src/
-│  ├─ main.cpp
-│  ├─ cuda_resize.cu
-│  └─ cuda_resize.h
-├─ scripts/
-│  ├─ build_opencv_cuda.ps1
-│  ├─ configure_opencv_cuda_vs.ps1
-│  ├─ configure_opencv_vs.cmd
-│  ├─ configure_vs.ps1
-│  └─ run_benchmark.ps1
-└─ results/
-   ├─ benchmark.csv
-   ├─ mjpeg_benchmark.csv
-   ├─ overhead_breakdown.csv
-   ├─ pipeline_breakdown.csv
-   ├─ environment.txt
-   ├─ opencv_cuda_environment.txt
-   └─ benchmark_console.txt
+|-- CMakeLists.txt
+|-- src/
+|   |-- main.cpp
+|   |-- cuda_resize.cu
+|   `-- cuda_resize.h
+|-- scripts/
+|   |-- build_opencv_cuda.ps1
+|   |-- configure_opencv_cuda_vs.ps1
+|   |-- configure_opencv_vs.cmd
+|   |-- configure_vs.ps1
+|   `-- run_benchmark.ps1
+`-- results/
+    |-- benchmark.csv
+    |-- mjpeg_benchmark.csv
+    |-- overhead_breakdown.csv
+    |-- pipeline_breakdown.csv
+    |-- environment.txt
+    |-- opencv_cuda_environment.txt
+    `-- benchmark_console.txt
 ```
 
 The course report, generated figures, prebuilt executable, third-party OpenCV
