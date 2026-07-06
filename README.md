@@ -1,23 +1,20 @@
 # OpenCV Resize Speedup
 
-This repository contains a C++ / OpenMP / CUDA benchmark project for accelerating
-`resize` on 3840x1920 RGB images. It was built for an HPSC course experiment and
-focuses on reproducible implementation and measurement rather than packaging a
-prebuilt binary.
+本仓库是一个面向 3840x1920 RGB 图像 `resize` 加速的 C++ / OpenMP / CUDA 实验工程。项目围绕 OpenCV CPU baseline、自定义 OpenMP 实现、自定义 CUDA kernel、CUDA Toolkit NPP 以及可选 OpenCV CUDA 路径展开，重点关注不同实现方式在延迟、FPS、加速比和正确性误差上的差异。
 
-## Features
+仓库只保留实验工程和轻量实验结果，不包含课程报告、预编译可执行文件、第三方 OpenCV 依赖、OpenCV 源码树和 4K MJPEG 测试视频。
 
-- OpenCV CPU baseline with single-thread and default-thread measurements.
-- Custom OpenMP CPU resize implementation for nearest and bilinear interpolation.
-- Custom CUDA RGB resize kernels with integer-ratio fast paths and pinned-memory
-  total-latency measurement.
-- CUDA Toolkit NPP resize benchmark paths.
-- Optional OpenCV CUDA benchmark paths using `cudawarping`.
-- MJPEG decode + resize benchmark through OpenCV `VideoCapture`.
-- CSV outputs for latency, FPS, speedup, correctness error, transfer overhead,
-  and pipeline throughput.
+## 功能概述
 
-## Repository Layout
+- **OpenCV CPU baseline**：包含单线程 baseline 和 OpenCV 默认线程实现。
+- **OpenMP CPU 实现**：自实现 nearest / bilinear resize，并使用 OpenMP 进行输出行并行。
+- **自定义 CUDA kernel**：面向 RGB interleaved `uint8` 输入实现 nearest / bilinear resize，包含整数缩放 fast path、专用缩放路径和 pinned memory 端到端计时。
+- **NPP 路径**：接入 CUDA Toolkit NPP，作为库级 CUDA 图像处理路径。
+- **OpenCV CUDA 路径**：可选启用 OpenCV `cudawarping` 模块，输出 `opencv_cuda_total` 与 `opencv_cuda_kernel_only`。
+- **MJPEG 实验**：通过 OpenCV `VideoCapture` 统计 MJPEG decode + resize 的端到端性能。
+- **结果记录**：输出 avg、p50、p95、FPS、speedup、max error、mean error，以及代表场景的传输/同步开销。
+
+## 仓库结构
 
 ```text
 .
@@ -42,91 +39,97 @@ prebuilt binary.
     `-- benchmark_console.txt
 ```
 
-The course report, generated figures, prebuilt executable, third-party OpenCV
-packages, OpenCV source trees, and 4K MJPEG video are intentionally not included
-in this GitHub repository.
+## 实验环境
 
-## Environment
-
-The tested environment was:
+本项目的测试环境如下：
 
 - Windows
-- Visual Studio C++ toolchain
+- Visual Studio C++ 工具链
 - CUDA Toolkit 12.6
 - NVIDIA GeForce RTX 4060 Laptop GPU
 - OpenCV 4.10.0
-- Optional OpenCV CUDA build with `cudawarping`
+- 可选 OpenCV CUDA 构建，需包含 `cudawarping` 模块
 - CUDA Toolkit NPP
 
-The project does not vendor OpenCV or CUDA. Configure those dependencies locally
-before building.
+仓库不内置 OpenCV、CUDA 或其他大型第三方依赖。复现实验前，需要在本机配置好 CUDA Toolkit、Visual Studio C++ 工具链，并提供可用的 OpenCV 安装目录。
 
-## Build
+## 构建方法
 
-For a Visual Studio + CUDA + OpenCV build, run from the repository root:
+在仓库根目录执行：
 
 ```powershell
 cmd /c scripts\configure_opencv_vs.cmd
 ```
 
-If OpenCV CUDA has been built locally, configure with its `OpenCVConfig.cmake`
-directory. Example:
+如果本机已经构建了带 CUDA 模块的 OpenCV，可使用 OpenCV CUDA 配置脚本，例如：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\configure_opencv_cuda_vs.ps1 `
   -OpenCV_DIR ..\third_party\opencv_cuda\install\x64\vc16\lib
 ```
 
-The executable is generated under:
+构建成功后，可执行文件位于：
 
 ```text
 build\Release\resize_benchmark.exe
 ```
 
-## Run Benchmarks
+程序启动时会输出当前构建特性，例如：
 
-Quick validation:
+```text
+Build features: OpenCV=1 OpenCV_CUDA=1 OpenMP=1 Custom_CUDA=1 NPP=1
+```
+
+## 运行实验
+
+快速验证：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\run_benchmark.ps1 -Quick
 ```
 
-Full RGB benchmark:
+完整 RGB benchmark：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\run_benchmark.ps1 `
   -OpenCV_DIR ..\third_party\opencv_cuda\install\x64\vc16\lib
 ```
 
-Generate a local MJPEG test video and run decode + resize benchmark:
+生成本地 4K MJPEG 测试视频并运行 decode + resize benchmark：
 
 ```powershell
 build\Release\resize_benchmark.exe --make-mjpeg results\mjpeg_4k.avi --video-frames 120
 build\Release\resize_benchmark.exe --mjpeg results\mjpeg_4k.avi --frames 1000 --warmup 100 --out results\mjpeg_benchmark.csv
 ```
 
-`results/mjpeg_4k.avi` is not tracked because it is a generated 4K test asset.
+`results/mjpeg_4k.avi` 是可再生成的大型测试数据，因此没有纳入 Git 仓库。
 
-## Result Files
+## 结果文件说明
 
-- `results/benchmark.csv`: RGB resize benchmark over three output sizes and two
-  interpolation modes.
-- `results/mjpeg_benchmark.csv`: MJPEG decode + resize benchmark results.
-- `results/overhead_breakdown.csv`: representative H2D / kernel / D2H / sync
-  timing breakdown.
-- `results/pipeline_breakdown.csv`: representative serial total vs pipeline
-  throughput data.
-- `results/environment.txt`: hardware and software environment record.
-- `results/opencv_cuda_environment.txt`: OpenCV CUDA validation record.
-- `results/benchmark_console.txt`: cleaned benchmark console log.
+- `results/benchmark.csv`：RGB resize 完整 benchmark，覆盖 3 个输出尺寸、2 种插值方式和多种实现路径。
+- `results/mjpeg_benchmark.csv`：MJPEG decode + resize 性能结果。
+- `results/overhead_breakdown.csv`：代表场景下 H2D、kernel、D2H 和 sync 分项耗时。
+- `results/pipeline_breakdown.csv`：代表场景下 serial total 与 pipeline throughput 统计。
+- `results/environment.txt`：硬件、CUDA、OpenCV 等环境记录。
+- `results/opencv_cuda_environment.txt`：OpenCV CUDA 构建与 corrected path 验证记录。
+- `results/benchmark_console.txt`：清理后的 benchmark 控制台记录。
 
-## Notes
+## 正确性说明
 
-OpenCV CUDA bilinear resize may use a coordinate convention that differs from
-OpenCV CPU `cv::resize`. In this project, the OpenCV CUDA linear path uses
-`cv::cuda::remap` with explicit half-pixel coordinate maps to align correctness
-with the CPU baseline. The nearest path uses `cv::cuda::resize`.
+所有优化实现均与 OpenCV CPU baseline 进行误差比较。Nearest 路径要求最大误差为 0；bilinear / OpenCV CUDA / NPP 路径允许不超过 1 个灰度级的舍入差异。
+
+需要注意的是，OpenCV CUDA 的 bilinear resize 坐标规则可能与 OpenCV CPU `cv::resize` 不完全一致。因此本项目中 OpenCV CUDA linear 路径使用 `cv::cuda::remap` 显式构造 half-pixel 坐标表，以对齐 CPU baseline；nearest 路径继续使用 `cv::cuda::resize`。
+
+## 不纳入仓库的内容
+
+以下内容不适合放入 GitHub 仓库，因此已通过 `.gitignore` 排除：
+
+- 课程报告、Word / PDF 文件和报告图片
+- `build/` 目录与预编译可执行文件
+- OpenCV / OpenCV CUDA 第三方依赖目录
+- OpenCV 主源码和 contrib 源码
+- 4K MJPEG 测试视频 `results/mjpeg_4k.avi`
 
 ## License
 
-This repository is released under the MIT License.
+本项目使用 MIT License。
