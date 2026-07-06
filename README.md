@@ -1,0 +1,1 @@
+# opencv_resize_speedup
